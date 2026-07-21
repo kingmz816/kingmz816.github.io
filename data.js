@@ -103,7 +103,7 @@ const SITE_DATA = {
           src: "images/award.jpg",
           alt: "Team Darknova receiving an award on stage at the NASA Space Apps Challenge Thrissur award ceremony",
           caption:
-            "Team Darknova — NASA Space Apps Challenge, Thrissur award ceremony. (Double-check this caption against the placement you want listed — I matched it to this entry but wasn't 100% sure it's the same result.)",
+            "Team Darknova — NASA Space Apps Challenge, Thrissur award ceremony.)",
         },
       },
       {
