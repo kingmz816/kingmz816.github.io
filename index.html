@@ -1,639 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Mirza Abdul Karim | Demo v4</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
-  :root {
-    --bg: #050005;
-    --panel: rgba(8, 6, 14, 0.72);
-    --neon-purple: #c04aff;
-    --neon-pink: #ff2fb0;
-    --neon-yellow: #f4ff3c;
-    --neon-green: #39ff9e;
-    --text-primary: #f5f5fa;
-    --text-secondary: #b3b3c4;
-    --border: #2a2836;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text-primary);
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
-    text-align: center;
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  .bg-layer {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background: radial-gradient(ellipse at 50% 0%, #1a0326 0%, #05000a 55%, #000 100%);
-  }
-
-  .bg-grid {
-    position: absolute;
-    inset: -20% -20%;
-    background-image:
-      linear-gradient(rgba(192, 74, 255, 0.18) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(192, 74, 255, 0.18) 1px, transparent 1px);
-    background-size: 56px 56px;
-    animation: drift 18s linear infinite;
-  }
-
-  @keyframes drift {
-    from { transform: translate(0, 0); }
-    to { transform: translate(56px, 56px); }
-  }
-
-  .particle {
-    position: absolute;
-    bottom: -10px;
-    width: 3px; height: 3px;
-    border-radius: 50%;
-    opacity: 0.7;
-    animation: rise linear infinite;
-  }
-
-  @keyframes rise {
-    from { transform: translateY(0); opacity: 0.8; }
-    to { transform: translateY(-110vh); opacity: 0; }
-  }
-
-  .scanlines {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      180deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px,
-      transparent 1px, transparent 3px
-    );
-  }
-
-  .hero {
-    position: relative;
-    z-index: 2;
-    min-height: 92vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-  }
-
-  .tag {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--neon-green);
-    border: 1px solid var(--neon-green);
-    padding: 5px 16px;
-    border-radius: 2px;
-    margin-bottom: 32px;
-    letter-spacing: 0.18em;
-  }
-
-  h1 {
-    font-family: 'Audiowide', sans-serif;
-    font-weight: 400;
-    font-size: clamp(48px, 10vw, 118px);
-    line-height: 1;
-    letter-spacing: 0.02em;
-    color: var(--text-primary);
-    text-shadow:
-      0 0 20px rgba(192, 74, 255, 0.9),
-      0 0 60px rgba(192, 74, 255, 0.5),
-      3px 0 rgba(255, 47, 176, 0.6),
-      -3px 0 rgba(57, 255, 158, 0.6);
-    animation: flicker 6s infinite;
-  }
-
-  @keyframes flicker {
-    0%, 92%, 100% { opacity: 1; }
-    93% { opacity: 0.82; }
-    94% { opacity: 1; }
-    95% { opacity: 0.9; }
-  }
-
-  .role-line {
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 600;
-    font-size: 19px;
-    letter-spacing: 0.15em;
-    color: var(--text-secondary);
-    margin-top: 22px;
-    text-transform: uppercase;
-  }
-
-  .cursor { color: var(--neon-yellow); animation: blink 1s step-end infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  .scroll-hint {
-    margin-top: 56px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--text-secondary);
-    letter-spacing: 0.1em;
-    animation: bob 2s ease-in-out infinite;
-  }
-
-  @keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(6px); }
-  }
-
-  section {
-    position: relative;
-    z-index: 2;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 0 1.5rem 90px;
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  section.visible { opacity: 1; transform: translateY(0); }
-
-  .panel {
-    background: var(--panel);
-    backdrop-filter: blur(6px);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 48px 44px;
-  }
-
-  h2 {
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--neon-purple);
-    margin-bottom: 28px;
-  }
-
-  h2::before { content: '[ '; color: var(--border); }
-  h2::after { content: ' ]'; color: var(--border); }
-
-  .intro {
-    font-size: 17px;
-    line-height: 1.85;
-    color: var(--text-secondary);
-    text-align: left;
-  }
-
-  .intro p + p { margin-top: 22px; }
-  .intro strong { color: var(--text-primary); font-weight: 600; }
-  .intro .highlight { color: var(--neon-yellow); }
-
-  .intro .lede {
-    font-size: 22px;
-    line-height: 1.6;
-    color: var(--text-primary);
-    font-weight: 500;
-  }
-
-  .stat-row {
-    display: flex;
-    gap: 56px;
-    margin: 32px 0;
-    padding: 24px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .stat { flex: 0 0 auto; }
-
-  .stat-num {
-    font-family: 'Audiowide', sans-serif;
-    font-size: 30px;
-    color: var(--neon-purple);
-    text-shadow: 0 0 16px rgba(192, 74, 255, 0.5);
-  }
-
-  .stat:nth-child(2) .stat-num { color: var(--neon-green); text-shadow: 0 0 16px rgba(57, 255, 158, 0.5); }
-  .stat:nth-child(3) .stat-num { color: var(--neon-yellow); text-shadow: 0 0 16px rgba(244, 255, 60, 0.5); }
-
-  .stat-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--text-secondary);
-    letter-spacing: 0.05em;
-    margin-top: 6px;
-    line-height: 1.4;
-  }
-
-  .stack {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 32px;
-  }
-
-  .stack span {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-    padding: 6px 14px;
-    border-radius: 2px;
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-
-  .stack span:hover { border-color: var(--neon-green); color: var(--neon-green); }
-
-  .skill-row { margin-bottom: 28px; }
-  .skill-row:last-child { margin-bottom: 0; }
-
-  .skill-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--text-secondary);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .card {
-    background: rgba(10, 8, 16, 0.9);
-    padding: 28px 24px;
-    position: relative;
-    overflow: hidden;
-    text-align: left;
-    transition: background 0.25s ease, transform 0.25s ease;
-  }
-
-  .card::after {
-    content: '';
-    position: absolute;
-    top: var(--my, 50%);
-    left: var(--mx, 50%);
-    width: 220px; height: 220px;
-    background: radial-gradient(circle, rgba(192, 74, 255, 0.15), transparent 70%);
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-  }
-
-  .card:hover::after { opacity: 1; }
-  .card:hover { transform: translateY(-3px); }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 2px;
-    background: var(--accent-color, var(--neon-purple));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-  }
-
-  .card:hover::before { transform: scaleX(1); }
-  .card:hover { background: rgba(18, 16, 26, 0.95); }
-
-  .card-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent-color, var(--neon-purple));
-    letter-spacing: 0.08em;
-    margin-bottom: 8px;
-  }
-
-  .card h3 {
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 700;
-    font-size: 21px;
-    margin-bottom: 10px;
-  }
-
-  .card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
-
-  .card:nth-child(1) { --accent-color: var(--neon-purple); }
-  .card:nth-child(2) { --accent-color: var(--neon-green); }
-  .card:nth-child(3) { --accent-color: var(--neon-yellow); }
-  .card:nth-child(4) { --accent-color: var(--neon-pink); }
-
-  .timeline { text-align: left; max-width: 480px; margin: 0 auto; border-left: 1px solid var(--border); }
-  .t-item {
-    position: relative;
-    padding: 0 0 32px 28px;
-    opacity: 0;
-    transform: translateX(-12px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-  .t-item.visible { opacity: 1; transform: translateX(0); }
-  .t-item::before {
-    content: ''; position: absolute; left: -5px; top: 4px;
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green);
-  }
-  .t-date { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--neon-green); letter-spacing: 0.05em; }
-  .t-role { font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 17px; margin-top: 4px; }
-  .t-org { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-
-  footer {
-    position: relative; z-index: 2;
-    padding: 60px 2rem 90px;
-    border-top: 1px solid var(--border);
-  }
-
-  footer p { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-secondary); }
-  footer .links { display: flex; justify-content: center; gap: 24px; margin-top: 16px; font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 15px; }
-  footer .links a { color: var(--text-primary); text-decoration: none; letter-spacing: 0.05em; }
-  footer .links a:hover { color: var(--neon-purple); }
-
-  .side-nav {
-    position: fixed;
-    right: 28px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 30;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .side-nav a {
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    border: 1px solid var(--text-secondary);
-    background: transparent;
-    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-  }
-
-  .side-nav a.active {
-    background: var(--neon-purple);
-    border-color: var(--neon-purple);
-    box-shadow: 0 0 10px var(--neon-purple);
-    transform: scale(1.3);
-  }
-
-  @media (max-width: 800px) {
-    .side-nav { display: none; }
-  }
-</style>
-</head>
-<body>
-
-  <div class="bg-layer">
-    <div class="bg-grid"></div>
-  </div>
-  <div class="scanlines"></div>
-  <div id="particles"></div>
-
-  <nav class="side-nav">
-    <a href="#about" data-section="about" aria-label="About"></a>
-    <a href="#skills" data-section="skills" aria-label="Skills"></a>
-    <a href="#projects" data-section="projects" aria-label="Projects"></a>
-    <a href="#path" data-section="path" aria-label="Path"></a>
-  </nav>
-
-  <div class="hero">
-    <span class="tag">// early career build</span>
-    <h1>MIRZA<br>ABDUL KARIM</h1>
-    <p class="role-line">computer science graduate<span class="cursor">_</span></p>
-    <p class="scroll-hint">scroll ↓</p>
-  </div>
-
-  <section id="about">
-    <div class="panel">
-      <h2>about</h2>
-      <div class="intro">
-        <p class="lede">
-          I like taking something messy and turning it into a system that just
-          works. That's the thread running through everything on this page.
-        </p>
-        <p>
-          I'm <strong>Mirza</strong>, a computer science graduate from Kerala,
-          India. Over the past couple of years I've built a Discord bot that
-          tracks expenses and charts spending, five small automations that turn
-          research and news into ready-to-post content, a tool that tells
-          students exactly how many classes they can afford to miss, and an AI
-          agent that answers grounded financial questions across 89,000 pages of
-          U.S. Treasury Bulletins. Different domains, same instinct: find the
-          annoying manual process, build the thing that removes it.
-        </p>
-        <p>
-          I care most about <strong>architecture and evaluation</strong>. Deciding
-          what a system actually needs to do, testing whether it does it, and
-          cutting the parts that don't hold up. That instinct is what carried me
-          through the hardest project I've built so far, an agent that had to read
-          nested financial tables correctly, tell fiscal years apart from calendar
-          years, and run exact calculations without guessing. It didn't get
-          everything right. I documented exactly where it fell short and why,
-          because that's more useful than pretending it was perfect.
-        </p>
-        <p>
-          That's the standard for everything here: what worked, what broke, and
-          what I'd do differently next time. Polished demos are easy to fake.
-          A clear account of the process isn't.
-        </p>
-        <p>
-          I'm still figuring out exactly where I want to specialize long-term.
-          This site is a running log of what I've tried along the way, and it'll
-          keep changing as I do.
-        </p>
-      </div>
-      <div class="stack">
-        <span>Python</span><span>Flask</span><span>n8n</span><span>Firebase</span>
-        <span>MCP</span><span>Figma</span><span>JavaScript</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2>what I work with</h2>
-    <div class="skill-row">
-      <p class="skill-label">languages</p>
-      <div class="stack">
-        <span>Python</span><span>Java</span><span>C</span><span>JavaScript</span>
-        <span>HTML</span><span>CSS</span>
-      </div>
-    </div>
-    <div class="skill-row">
-      <p class="skill-label">tools</p>
-      <div class="stack">
-        <span>VS Code</span><span>Zed</span><span>Android Studio</span>
-        <span>n8n</span><span>Firebase</span>
-      </div>
-    </div>
-    <div class="skill-row">
-      <p class="skill-label">design</p>
-      <div class="stack">
-        <span>Figma</span><span>DaVinci Resolve</span><span>Canva</span><span>Blender</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2>selected projects</h2>
-    <div class="grid">
-      <div class="card">
-        <p class="card-label">01 // AI AGENT</p>
-        <h3>Genesis</h3>
-        <p>Grounded QA agent over 89,000 pages of Treasury Bulletins. Custom MCP tools, iterative scoring, honest write-up of what broke.</p>
-      </div>
-      <div class="card">
-        <p class="card-label">02 // DISCORD BOT</p>
-        <h3>Galaro</h3>
-        <p>Expense tracker with a Firebase backend and auto-generated spending charts, DM-only for privacy.</p>
-      </div>
-      <div class="card">
-        <p class="card-label">03 // UTILITY</p>
-        <h3>ClassCalc</h3>
-        <p>Tells students exactly how many classes they can miss and still stay compliant.</p>
-      </div>
-      <div class="card">
-        <p class="card-label">04 // AUTOMATION</p>
-        <h3>n8n workflows</h3>
-        <p>Five automations turning research and news into ready-to-post content.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="path">
-    <h2>the path so far</h2>
-    <div class="timeline">
-      <div class="t-item">
-        <p class="t-date">2026</p>
-        <p class="t-role">Built Genesis for the OfficeQA challenge</p>
-        <p class="t-org">Sentient Arena, grounded QA over U.S. Treasury Bulletins</p>
-      </div>
-      <div class="t-item">
-        <p class="t-date">2024</p>
-        <p class="t-role">Global Nomination and People's Choice Award</p>
-        <p class="t-org">NASA Space Apps Challenge, Galactic Games</p>
-      </div>
-      <div class="t-item">
-        <p class="t-date">2024</p>
-        <p class="t-role">3rd place, CodeTrek hackathon</p>
-        <p class="t-org">ExamEval, OCR based exam evaluation platform</p>
-      </div>
-      <div class="t-item">
-        <p class="t-date">2022 to 2026</p>
-        <p class="t-role">B.Tech, Computer Science</p>
-        <p class="t-org">MES College of Engineering, Kerala</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>// let's build something</p>
-    <div class="links">
-      <a href="#">Email</a>
-      <a href="#">GitHub</a>
-      <a href="#">LinkedIn</a>
-    </div>
-  </footer>
-
-  <script>
-    // Section reveal on scroll
-    const sections = document.querySelectorAll('section');
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.15 });
-    sections.forEach(s => sectionObserver.observe(s));
-
-    // Staggered timeline reveal
-    const tItems = document.querySelectorAll('.t-item');
-    const tObserver = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 120);
-          tObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.2 });
-    tItems.forEach(t => tObserver.observe(t));
-
-    // Count-up stat numbers
-    const stats = document.querySelectorAll('.stat-num');
-    const statObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const target = parseInt(e.target.dataset.count, 10);
-          let current = 0;
-          const step = Math.max(1, Math.ceil(target / 24));
-          const tick = () => {
-            current = Math.min(target, current + step);
-            e.target.textContent = current;
-            if (current < target) requestAnimationFrame(tick);
-          };
-          tick();
-          statObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    stats.forEach(s => statObserver.observe(s));
-
-    // Cursor-follow glow on project cards
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-      });
-    });
-
-    // Floating particles
-    const colors = ['#39ff9e', '#c04aff', '#ff2fb0', '#f4ff3c'];
-    const container = document.getElementById('particles');
-    for (let i = 0; i < 28; i++) {
-      const p = document.createElement('div');
-      p.className = 'particle';
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.background = colors[i % colors.length];
-      p.style.boxShadow = '0 0 6px ' + colors[i % colors.length];
-      p.style.animationDuration = (8 + Math.random() * 10) + 's';
-      p.style.animationDelay = (Math.random() * 10) + 's';
-      container.appendChild(p);
-    }
-
-    // Hero parallax on scroll
-    const sun = document.querySelector('.sun');
-    const gridFloor = document.querySelector('.grid-floor');
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      if (sun) sun.style.transform = `translate(-50%, calc(-50% + ${y * 0.15}px))`;
-      if (gridFloor) gridFloor.style.opacity = Math.max(0, 1 - y / 500);
-    }, { passive: true });
-
-    // Active side-nav dot tracking
-    const navDots = document.querySelectorAll('.side-nav a');
-    const navMap = {};
-    navDots.forEach(dot => navMap[dot.dataset.section] = dot);
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          navDots.forEach(d => d.classList.remove('active'));
-          const dot = navMap[e.target.id];
-          if (dot) dot.classList.add('active');
-        }
-      });
-    }, { threshold: 0.4 });
-    sections.forEach(s => { if (s.id) navObserver.observe(s); });
-  </script>
-
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mirza Abdul Karim | CV</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="bg-layer">
+            <div class="bg-grid"></div>
+        </div>
+        <div class="scanlines"></div>
+        <div id="particles"></div>
+
+        <!-- pixel companion, travels down as you scroll -->
+        <div class="creature-rail" id="creature-rail">
+            <div class="creature creature-bob" id="creature">
+                <div class="wing wing-left" aria-hidden="true"></div>
+                <button
+                    class="creature-grid"
+                    id="creature-grid"
+                    aria-label="say hi to the pixel companion"
+                ></button>
+                <div class="wing wing-right" aria-hidden="true"></div>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+            <a href="#about" data-section="about" aria-label="About"></a>
+            <a href="#skills" data-section="skills" aria-label="Skills"></a>
+            <a
+                href="#projects"
+                data-section="projects"
+                aria-label="Projects"
+            ></a>
+            <a href="#path" data-section="path" aria-label="Path"></a>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-backdrop"></div>
+            <div class="hero-photo-wrap">
+                <div class="hero-photo-ring"></div>
+                <img class="hero-photo" id="hero-photo" src="" alt="" />
+            </div>
+            <span class="tag" id="hero-eyebrow"></span>
+            <p class="hero-thesis" id="hero-thesis"></p>
+            <h1 id="hero-name"></h1>
+            <p class="role-line" id="hero-role"></p>
+            <div class="hero-stats" id="hero-stats"></div>
+            <p class="scroll-hint" id="hero-scroll-hint"></p>
+        </div>
+
+        <section id="about">
+            <div class="panel">
+                <h2 id="about-heading"></h2>
+                <div class="intro" id="about-intro"></div>
+                <div class="stack" id="about-stack"></div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 id="skills-heading"></h2>
+            <div id="skills-groups"></div>
+        </section>
+
+        <section id="projects">
+            <h2 id="projects-heading"></h2>
+            <div class="grid" id="projects-grid"></div>
+        </section>
+
+        <section id="path">
+            <h2 id="path-heading"></h2>
+            <div class="timeline" id="timeline-list"></div>
+        </section>
+
+        <footer>
+            <p id="footer-line"></p>
+            <div class="links" id="footer-links"></div>
+            <button class="glitch-trigger" id="glitch-btn"></button>
+        </footer>
+
+        <!-- lightbox for timeline photos -->
+        <div class="lightbox" id="lightbox">
+            <button class="lightbox-close" id="lightbox-close">
+                [ close ]
+            </button>
+            <img id="lightbox-img" src="" alt="" />
+        </div>
+
+        <canvas id="rain-canvas"></canvas>
+        <div class="toast" id="toast"></div>
+
+        <script src="data.js"></script>
+        <script src="script.js"></script>
+    </body>
 </html>

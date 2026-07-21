@@ -1,0 +1,1252 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+    --bg: #050005;
+    --panel: rgba(8, 6, 14, 0.72);
+    --neon-purple: #c04aff;
+    --neon-pink: #ff2fb0;
+    --neon-yellow: #f4ff3c;
+    --neon-green: #39ff9e;
+    --text-primary: #f5f5fa;
+    --text-secondary: #b3b3c4;
+    --border: #2a2836;
+
+    --font-display: "Unbounded", sans-serif;
+    --font-head: "Chakra Petch", sans-serif;
+    --font-body: "Manrope", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    text-align: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+        ellipse at 50% 0%,
+        #1a0326 0%,
+        #05000a 55%,
+        #000 100%
+    );
+}
+
+.bg-grid {
+    position: absolute;
+    inset: -20% -20%;
+    background-image:
+        linear-gradient(rgba(192, 74, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192, 74, 255, 0.18) 1px, transparent 1px);
+    background-size: 56px 56px;
+    animation: drift 18s linear infinite;
+}
+
+@keyframes drift {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(56px, 56px);
+    }
+}
+
+.particle {
+    position: absolute;
+    bottom: -10px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(0);
+        opacity: 0.8;
+    }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+    position: relative;
+    z-index: 2;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* the hero gets its own contained backdrop so it reads as a banner,
+   not just more of the page's ambient grid running underneath it */
+.hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(
+            ellipse 60% 55% at 50% 36%,
+            rgba(192, 74, 255, 0.12),
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(5, 2, 9, 0.3) 0%,
+            rgba(5, 2, 9, 0.55) 78%,
+            rgba(5, 2, 9, 0.88) 100%
+        );
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-backdrop::after {
+    content: "";
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--neon-purple),
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(192, 74, 255, 0.5);
+}
+
+.hero-photo-wrap {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    margin-bottom: 28px;
+}
+
+.hero-photo-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid var(--neon-purple);
+    opacity: 0.6;
+    animation: ring-pulse 4s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.55;
+    }
+    50% {
+        transform: scale(1.06);
+        opacity: 0.15;
+    }
+}
+
+.hero-photo {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid var(--neon-purple);
+    box-shadow:
+        0 0 3px rgba(192, 74, 255, 0.8),
+        0 0 22px rgba(192, 74, 255, 0.5),
+        0 0 54px rgba(192, 74, 255, 0.18);
+    filter: grayscale(0.15) contrast(1.05);
+    transition:
+        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        filter 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-photo-wrap:hover .hero-photo {
+    box-shadow:
+        0 0 3px rgba(57, 255, 158, 0.9),
+        0 0 26px rgba(57, 255, 158, 0.5),
+        0 0 64px rgba(192, 74, 255, 0.25);
+    filter: grayscale(0) contrast(1.1);
+    transform: scale(1.03);
+}
+
+.tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    padding: 5px 16px;
+    border-radius: 2px;
+    margin-bottom: 30px;
+    letter-spacing: 0.18em;
+    box-shadow: 0 0 0 rgba(57, 255, 158, 0);
+    animation: tag-glow 5s ease-in-out infinite;
+}
+
+@keyframes tag-glow {
+    0%,
+    100% {
+        box-shadow: 0 0 0 rgba(57, 255, 158, 0);
+    }
+    50% {
+        box-shadow:
+            0 0 2px rgba(57, 255, 158, 0.5),
+            0 0 13px rgba(57, 255, 158, 0.3);
+    }
+}
+
+/* the thesis is the real headline now — what he builds, not just his name */
+.hero-thesis {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(24px, 4.4vw, 44px);
+    line-height: 1.32;
+    max-width: 680px;
+    color: var(--text-primary);
+    text-shadow:
+        0 0 1px rgba(244, 255, 60, 0.85),
+        0 0 16px rgba(244, 255, 60, 0.3),
+        0 0 38px rgba(57, 255, 158, 0.22);
+    margin-bottom: 34px;
+}
+
+/* the name is now a signature line beneath the thesis, not the main event */
+h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(18px, 2.4vw, 25px);
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-shadow:
+        0 0 1px rgba(192, 74, 255, 0.85),
+        0 0 10px rgba(192, 74, 255, 0.4),
+        1px 0 rgba(255, 47, 176, 0.35),
+        -1px 0 rgba(57, 255, 158, 0.35);
+    animation: flicker 6s infinite;
+}
+
+@keyframes flicker {
+    0%,
+    92%,
+    100% {
+        opacity: 1;
+    }
+    93% {
+        opacity: 0.82;
+    }
+    94% {
+        opacity: 1;
+    }
+    95% {
+        opacity: 0.9;
+    }
+}
+
+.role-line {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+.cursor {
+    color: var(--neon-yellow);
+    animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* quick, scannable numbers — gives the hero something besides a name to land on */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+}
+
+.hstat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.hstat-value {
+    display: block;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--neon-green);
+    text-shadow:
+        0 0 1px rgba(57, 255, 158, 0.8),
+        0 0 10px rgba(57, 255, 158, 0.3);
+}
+
+.hstat-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.hstat-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+}
+
+.scroll-hint {
+    margin-top: 52px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+    animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+/* ---------- sections ---------- */
+
+section {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 1.5rem 90px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.panel {
+    background: var(--panel);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 48px 44px;
+}
+
+h2 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--neon-purple);
+    margin-bottom: 28px;
+}
+
+h2::before {
+    content: "[ ";
+    color: var(--border);
+}
+h2::after {
+    content: " ]";
+    color: var(--border);
+}
+
+.intro {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    text-align: left;
+}
+
+.intro p + p {
+    margin-top: 22px;
+}
+.intro strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+.intro .highlight {
+    color: var(--neon-yellow);
+}
+
+.intro .lede {
+    font-size: 22px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-family: var(--font-head);
+}
+
+.stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+}
+
+.stack span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 2px;
+    transition:
+        border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stack span:hover {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    box-shadow:
+        0 0 1px rgba(57, 255, 158, 0.7),
+        0 0 12px rgba(57, 255, 158, 0.28);
+}
+
+.skill-row {
+    margin-bottom: 28px;
+}
+.skill-row:last-child {
+    margin-bottom: 0;
+}
+
+.skill-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+}
+
+.card {
+    background: rgba(10, 8, 16, 0.9);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: var(--my, 50%);
+    left: var(--mx, 50%);
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(
+        circle,
+        rgba(192, 74, 255, 0.15),
+        transparent 70%
+    );
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-color, var(--neon-purple));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.card:hover::before {
+    transform: scaleX(1);
+}
+.card:hover {
+    background: rgba(18, 16, 26, 0.95);
+}
+
+.card-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-color, var(--neon-purple));
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+
+.card h3 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.card:nth-child(1) {
+    --accent-color: var(--neon-purple);
+}
+.card:nth-child(2) {
+    --accent-color: var(--neon-green);
+}
+.card:nth-child(3) {
+    --accent-color: var(--neon-yellow);
+}
+.card:nth-child(4) {
+    --accent-color: var(--neon-pink);
+}
+
+/* ---------- timeline ---------- */
+
+.timeline {
+    text-align: left;
+    max-width: 480px;
+    margin: 0 auto;
+    border-left: 1px solid var(--border);
+}
+.t-item {
+    position: relative;
+    padding: 0 0 32px 28px;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+.t-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+.t-item::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--neon-green);
+    box-shadow:
+        0 0 1px var(--neon-green),
+        0 0 8px var(--neon-green);
+}
+.t-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--neon-green);
+    letter-spacing: 0.05em;
+}
+.t-role {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 17px;
+    margin-top: 4px;
+}
+.t-org {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.t-photo-btn {
+    display: block;
+    margin-top: 14px;
+    width: 100%;
+    max-width: 340px;
+    padding: 0;
+    border: 1px solid var(--border);
+    background: rgba(10, 8, 16, 0.9);
+    cursor: pointer;
+    border-radius: 3px;
+    overflow: hidden;
+    transition:
+        border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.t-photo-btn:hover,
+.t-photo-btn:focus-visible {
+    border-color: var(--neon-green);
+    box-shadow:
+        0 0 1px rgba(57, 255, 158, 0.6),
+        0 0 16px rgba(57, 255, 158, 0.22);
+}
+.t-photo-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.t-photo-caption {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+    padding: 8px 10px;
+    text-align: left;
+    border-top: 1px solid var(--border);
+}
+.t-photo-caption::before {
+    content: "⤢ ";
+    color: var(--neon-green);
+}
+
+/* ---------- lightbox ---------- */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 5vh 4vw;
+    background: rgba(3, 1, 6, 0.88);
+    backdrop-filter: blur(4px);
+}
+.lightbox.open {
+    display: flex;
+}
+.lightbox img {
+    max-width: 100%;
+    max-height: 86vh;
+    border: 1px solid var(--neon-purple);
+    box-shadow:
+        0 0 1px rgba(192, 74, 255, 0.7),
+        0 0 40px rgba(192, 74, 255, 0.3);
+    border-radius: 3px;
+}
+.lightbox-close {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+.lightbox-close:hover {
+    color: var(--neon-pink);
+    border-color: var(--neon-pink);
+}
+
+footer {
+    position: relative;
+    z-index: 2;
+    padding: 60px 2rem 70px;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+footer .links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 16px;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 15px;
+}
+footer .links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition:
+        color 0.2s ease,
+        text-shadow 0.2s ease;
+}
+footer .links a:hover {
+    color: var(--neon-purple);
+    text-shadow:
+        0 0 1px rgba(192, 74, 255, 0.8),
+        0 0 12px rgba(192, 74, 255, 0.5);
+}
+
+/* ---------- glitch trigger button ---------- */
+
+.glitch-trigger {
+    margin-top: 40px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px dashed var(--border);
+    padding: 9px 18px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition:
+        color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glitch-trigger:hover,
+.glitch-trigger:focus-visible {
+    color: var(--neon-yellow);
+    border-color: var(--neon-yellow);
+    border-style: solid;
+    box-shadow:
+        0 0 1px rgba(244, 255, 60, 0.7),
+        0 0 14px rgba(244, 255, 60, 0.25);
+}
+.glitch-trigger:active {
+    transform: translateY(1px);
+}
+
+/* screen-wide glitch burst, toggled on <body> */
+body.glitching .hero,
+body.glitching section,
+body.glitching footer {
+    animation: glitch-jitter 0.4s steps(2, end) 0s 1;
+}
+body.glitching h1,
+body.glitching h2 {
+    animation: glitch-rgb 0.4s steps(2, end) 0s 1;
+}
+@keyframes glitch-jitter {
+    0% {
+        transform: translate(0, 0);
+    }
+    20% {
+        transform: translate(-2px, 1px);
+    }
+    40% {
+        transform: translate(2px, -1px);
+    }
+    60% {
+        transform: translate(-1px, 0);
+    }
+    80% {
+        transform: translate(1px, 1px);
+    }
+    100% {
+        transform: translate(0, 0);
+    }
+}
+@keyframes glitch-rgb {
+    0%,
+    100% {
+        text-shadow:
+            0 0 20px rgba(192, 74, 255, 0.9),
+            0 0 60px rgba(192, 74, 255, 0.5),
+            3px 0 rgba(255, 47, 176, 0.6),
+            -3px 0 rgba(57, 255, 158, 0.6);
+    }
+    50% {
+        text-shadow:
+            6px 0 rgba(255, 47, 176, 0.9),
+            -6px 0 rgba(57, 255, 158, 0.9),
+            0 0 30px rgba(192, 74, 255, 0.8);
+    }
+}
+
+#rain-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+#rain-canvas.on {
+    opacity: 0.85;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 34px;
+    transform: translate(-50%, 12px);
+    z-index: 95;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--neon-green);
+    background: rgba(6, 4, 10, 0.9);
+    border: 1px solid var(--neon-green);
+    box-shadow:
+        0 0 1px rgba(57, 255, 158, 0.7),
+        0 0 18px rgba(57, 255, 158, 0.28);
+    padding: 10px 20px;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- side nav ---------- */
+
+.side-nav {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.side-nav a {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--text-secondary);
+    background: transparent;
+    transition:
+        background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.side-nav a.active {
+    background: var(--neon-purple);
+    border-color: var(--neon-purple);
+    box-shadow:
+        0 0 2px var(--neon-purple),
+        0 0 10px var(--neon-purple);
+    transform: scale(1.3);
+}
+
+@media (max-width: 800px) {
+    .side-nav {
+        display: none;
+    }
+}
+
+/* ---------- pixel creature ---------- */
+
+.creature-rail {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    pointer-events: none;
+}
+
+.creature {
+    position: absolute;
+    left: 16px;
+    top: 10%;
+    width: 54px;
+    pointer-events: auto;
+    /* top tracks scroll quickly; left is the slow/occasionally-fast wander set by JS */
+    transition:
+        top 0.15s linear,
+        left 2.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.creature-bob {
+    animation: creature-bob 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px rgba(57, 255, 158, 0.5));
+}
+
+@keyframes creature-bob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.creature-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    width: 50px;
+    height: 50px;
+    gap: 1px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    z-index: 1;
+}
+
+.px {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border-radius: 2px;
+}
+.px.body {
+    background: var(--neon-green);
+    transition: background 0.25s ease;
+}
+.px.eye {
+    background: #0a0812;
+    transition: transform 0.15s ease;
+    border-radius: 1px;
+}
+.px.eye .pupil {
+    width: 100%;
+    height: 100%;
+    background: var(--neon-yellow);
+    border-radius: 1px;
+    transform: translateX(0);
+    transition: transform 0.2s ease;
+}
+.px.mouth {
+    background: #0a0812;
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
+.px.blush {
+    background: rgba(255, 122, 173, 0.55);
+    transition: background 0.25s ease;
+}
+
+.creature.blinking .px.eye {
+    transform: scaleY(0.15);
+}
+.creature.wink-left .px.eye-left {
+    transform: scaleY(0.15);
+}
+.creature.wink-right .px.eye-right {
+    transform: scaleY(0.15);
+}
+
+.creature.look-left .px.eye .pupil {
+    transform: translateX(-30%);
+}
+.creature.look-right .px.eye .pupil {
+    transform: translateX(30%);
+}
+
+.creature.excited .px.body {
+    background: var(--neon-yellow);
+}
+.creature.excited .px.mouth {
+    transform: scale(1.5);
+}
+.creature.excited .px.blush {
+    background: rgba(255, 122, 173, 0.9);
+}
+.creature.excited {
+    animation: creature-jump 0.5s ease;
+}
+
+/* hover: creature notices you, brightens, and gives a little wiggle */
+.creature.alert .creature-grid {
+    animation: creature-wiggle 1s ease-in-out infinite;
+}
+.creature.alert {
+    filter: drop-shadow(0 0 10px rgba(244, 255, 60, 0.6));
+}
+.creature.alert .px.body {
+    background: var(--neon-yellow);
+}
+
+/* clicked 3-5 times: annoyed, shifts orange and shakes it off */
+.creature.mood-annoyed .px.body {
+    background: #ff8a2b;
+}
+.creature.mood-annoyed .px.mouth {
+    background: #3a1400;
+    transform: scaleX(1.6) translateY(1px);
+}
+.creature.mood-annoyed .px.blush {
+    background: rgba(255, 60, 20, 0.7);
+}
+.creature.mood-annoyed .creature-grid {
+    animation: creature-shake 0.32s ease-in-out infinite;
+}
+.creature.mood-annoyed {
+    filter: drop-shadow(0 0 9px rgba(255, 138, 43, 0.6));
+}
+
+/* clicked 6+ times: it dies for good — permanent until the page reloads */
+.creature.mood-dead .px.body {
+    background: #4a2130;
+}
+.creature.mood-dead .px.eye .pupil {
+    background: var(--neon-pink);
+}
+.creature.mood-dead .px.mouth {
+    background: var(--neon-pink);
+    transform: scaleY(1.8);
+}
+.creature.mood-dead .px.blush {
+    background: transparent;
+}
+.creature.mood-dead .creature-grid {
+    animation:
+        creature-die 0.7s ease forwards,
+        glitch-jitter 0.4s steps(2, end) 2;
+}
+.creature.mood-dead {
+    filter: drop-shadow(0 0 10px rgba(255, 47, 176, 0.5));
+}
+/* freeze everything else in place — no more bobbing, blinking pose, or wings */
+.creature.mood-dead.creature-bob {
+    animation: none;
+}
+.creature.mood-dead .wing-left {
+    animation: none;
+    transform: rotate(75deg);
+    opacity: 0.3;
+}
+.creature.mood-dead .wing-right {
+    animation: none;
+    transform: scaleX(-1) rotate(75deg);
+    opacity: 0.3;
+}
+
+.creature.reviving .creature-grid {
+    animation: creature-jump 0.5s ease;
+}
+.creature.reviving {
+    filter: drop-shadow(0 0 12px rgba(57, 255, 158, 0.7));
+}
+
+/* fleeing the cursor: quick dash, wings beat fast */
+.creature.fleeing .wing {
+    animation-duration: 0.28s;
+}
+
+@keyframes creature-wiggle {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-10deg);
+    }
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes creature-shake {
+    0%,
+    100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-2px) rotate(-6deg);
+    }
+    75% {
+        transform: translateX(2px) rotate(6deg);
+    }
+}
+
+@keyframes creature-die {
+    0% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    40% {
+        transform: rotate(-12deg) scale(1.05);
+    }
+    100% {
+        transform: rotate(90deg) scale(0.7);
+        opacity: 0.5;
+    }
+}
+
+@keyframes creature-jump {
+    0% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-14px);
+    }
+    55% {
+        transform: translateY(0);
+    }
+    75% {
+        transform: translateY(-6px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* wings — soft teardrop shape, flap gently, speed up when fleeing */
+.wing {
+    position: absolute;
+    top: 12px;
+    width: 16px;
+    height: 20px;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    opacity: 0.85;
+    border-radius: 60% 60% 60% 8%;
+    filter: drop-shadow(0 0 4px rgba(192, 74, 255, 0.5));
+    pointer-events: none;
+    animation-duration: 1.3s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.wing-left {
+    left: -11px;
+    transform-origin: 100% 30%;
+    animation-name: wing-flap-left;
+}
+
+.wing-right {
+    right: -11px;
+    transform: scaleX(-1);
+    transform-origin: 0% 30%;
+    animation-name: wing-flap-right;
+}
+
+@keyframes wing-flap-left {
+    0%,
+    100% {
+        transform: rotate(-10deg);
+    }
+    50% {
+        transform: rotate(24deg);
+    }
+}
+
+@keyframes wing-flap-right {
+    0%,
+    100% {
+        transform: scaleX(-1) rotate(-10deg);
+    }
+    50% {
+        transform: scaleX(-1) rotate(24deg);
+    }
+}
+
+@media (max-width: 800px) {
+    .creature {
+        width: 42px;
+    }
+    .creature-grid {
+        width: 38px;
+        height: 38px;
+    }
+    .wing {
+        width: 12px;
+        height: 16px;
+        top: 9px;
+    }
+}
+
+@media (max-width: 520px) {
+    .creature-rail {
+        display: none;
+    }
+}
